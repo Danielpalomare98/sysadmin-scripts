@@ -1,0 +1,5 @@
+# Real config and data (only the *.example files go to Git)
+config.env
+users/users.csv
+*.log
+credentials-*.txt
