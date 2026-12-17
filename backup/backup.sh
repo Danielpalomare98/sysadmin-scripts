@@ -30,7 +30,7 @@ ln -sfn "$dest" "$latest"
 log "Backup finished: $(du -sh "$dest" | cut -f1)"
 
 # Rotation: keep only the newest KEEP_SNAPSHOTS copies
-mapfile -t old < <(ls -1d "$BACKUP_DIR"/20* | sort | head -n -"$KEEP_SNAPSHOTS")
+mapfile -t old < <(find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d -name '20*' | sort | head -n -"$KEEP_SNAPSHOTS")
 for dir in "${old[@]}"; do
   rm -rf "$dir"
   log "Deleted old snapshot: $dir"
