@@ -1,4 +1,4 @@
-# 🛠️ sysadmin-scripts
+# sysadmin-scripts
 
 ![CI](https://github.com/Danielpalomare98/sysadmin-scripts/actions/workflows/ci.yml/badge.svg)
 
@@ -36,7 +36,7 @@ All settings live in `config.env` (git-ignored). Only `config.env.example` is co
 
 ---
 
-## 💾 Backup – `backup/backup.sh`
+## Backup – `backup/backup.sh`
 
 Creates a dated snapshot of the configured folders every time it runs.
 
@@ -79,7 +79,7 @@ sudo rsync -a /srv/backups/latest/etc/nginx/ /etc/nginx/
 
 ---
 
-## 📊 Monitor – `monitor/monitor.sh`
+## Monitor – `monitor/monitor.sh`
 
 Checks the health of the server and sends a Telegram message when something goes wrong.
 
@@ -131,7 +131,7 @@ Example Telegram alert:
 
 ---
 
-## 👥 Users – `users/create-users.sh`
+## Users – `users/create-users.sh`
 
 Creates Linux users in bulk from a CSV file.
 
@@ -168,7 +168,7 @@ Summary: 3 created, 0 skipped
 
 ---
 
-## ⏰ Scheduled tasks (cron)
+## Scheduled tasks (cron)
 
 Added with `sudo crontab -e`:
 
@@ -182,13 +182,13 @@ Added with `sudo crontab -e`:
 */10 * * * *  /home/<user>/sysadmin-scripts/monitor/monitor.sh >> /var/log/sysadmin-monitor.log 2>&1
 ```
 
-## 🔒 Security
+## Security
 
 - `config.env` (Telegram token), `users/users.csv` (real users) and the generated passwords are **never committed** (see [`.gitignore`](.gitignore)).
 - `config.env` has `600` permissions.
 - Initial passwords are stored only in `/root`, with `600` permissions, and must be changed at first login.
 
-## ✅ Continuous integration
+## Continuous integration
 
 Every push runs [ShellCheck](https://www.shellcheck.net/) on all scripts with GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)).
 
